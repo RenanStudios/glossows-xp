@@ -1,0 +1,29 @@
+/* Gerenciador de Tarefas: instrumento de alumínio escovado */
+.window[data-app="taskmgr"] { width: 430px; height: 450px; }
+.window[data-app="taskmgr"] .window-content { padding: 0; overflow: hidden; flex: 1 1 0; height: auto; min-height: 0; }
+.tm { box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 10px; color: #1d2126; font: 12px "Segoe UI", Tahoma, sans-serif; user-select: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, rgba(0,0,0,.05) 1px 2px, transparent 2px 4px), linear-gradient(160deg, #dfe2e6, #a9afb7 55%, #c9cdd2); }
+.tm-scopes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tm-scope { margin: 0; }
+.tm-scope > div { position: relative; padding: 4px; border: 5px solid; border-color: #6d737b #b9bec5 #f4f5f7 #8b9199; border-radius: 12px; background: #06150c; contain: paint; }
+.tm-scope > div::after { content: ""; position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(165deg, rgba(255,255,255,.22), transparent 40%); pointer-events: none; }
+.tm-scope canvas { display: block; width: 100%; height: 78px; transform: translateZ(0);
+  background: repeating-linear-gradient(90deg, rgba(90,255,140,.16) 0 1px, transparent 1px 20px), repeating-linear-gradient(rgba(90,255,140,.16) 0 1px, transparent 1px 26px); }
+.tm-scope figcaption { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-weight: bold; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+.tm-scope output { padding: 1px 7px; border-radius: 3px; font: bold 12px "Courier New", monospace; color: #172015; background: #b9c9a9; box-shadow: inset 0 1px 4px rgba(0,0,0,.55), 0 1px 0 #fff; }
+.tm-board { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 6px; padding: 12px 8px 8px; border-radius: 8px; background: repeating-linear-gradient(92deg, #8c5a2e 0 6px, #9d6a3a 6px 10px, #7d4e26 10px 18px); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 6px rgba(0,0,0,.45); }
+.tm-clip { position: absolute; top: -5px; left: 50%; width: 92px; height: 16px; margin-left: -46px; border-radius: 6px 6px 3px 3px; background: linear-gradient(#fff, #9aa1aa 50%, #d5d9de); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.tm-head, .tm li { display: grid; grid-template-columns: 1fr 76px 56px; gap: 6px; align-items: center; padding: 0 8px; }
+.tm-head { padding-block: 4px; font-weight: bold; background: #fffdf4; border-bottom: 2px solid #c4554d; }
+.tm ul { flex: 1; overflow: auto; margin: 0; padding: 0; list-style: none; background: repeating-linear-gradient(#fffdf4 0 25px, #a9c6e3 25px 26px); background-attachment: local; box-shadow: 0 2px 3px rgba(0,0,0,.35); }
+.tm li { height: 26px; cursor: pointer; }
+.tm li span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tm li i { width: 20px; color: #2f5f93; }
+.tm li span:last-child { text-align: right; }
+.tm li.on { background: rgba(255,226,60,.65); }
+.tm-foot { display: flex; align-items: center; gap: 8px; }
+.tm-count { margin-right: auto; font-weight: bold; }
+.tm-switch { padding: 7px 12px; border-radius: 6px; border: 1px solid #555c66; background: linear-gradient(#fff, #dfe3e8 48%, #c2c8d0 52%, #d8dce2); box-shadow: inset 0 1px 0 #fff, 0 3px 0 #6b727c; }
+.tm-kill { padding: 7px 16px; border-radius: 18px; border: 1px solid #5c0b06; font-weight: bold; color: #fff; text-shadow: 0 -1px 1px rgba(0,0,0,.6); background: linear-gradient(#ff8a7a, #e0261a 50%, #b5120a); box-shadow: inset 0 2px 1px rgba(255,255,255,.5), 0 4px 0 #6e0d07, 0 6px 8px rgba(0,0,0,.45); }
+.tm-switch:active:enabled, .tm-kill:active:enabled { translate: 0 3px; box-shadow: inset 0 2px 5px rgba(0,0,0,.4); }
+.tm-foot button:disabled { filter: grayscale(.85); opacity: .6; }
